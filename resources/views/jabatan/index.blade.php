@@ -42,7 +42,8 @@
                                             <form action="{{ route('jabatan.destroy', $item->id) }}" method="post">
                                                 @method('DELETE')
                                                 @csrf
-                                                <a href="{{ route('jabatan.edit', $item->id) }}" class="btn btn-md btn-warning">EDIT</a>
+                                                <a href="{{ route('jabatan.edit', $item->id) }}"
+                                                    class="btn btn-md btn-warning">EDIT</a>
                                                 <button type="submit" class="btn btn-md btn-danger">HAPUS</button>
                                             </form>
                                         </td>
@@ -51,6 +52,11 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+                <div class="card-footer">
+                    <a href="{{ route('print.jabatan') }}" class="btn btn-success btn-md"> Print Jabatan</a>
+                    <a href="{{ route('grafik.jabatan') }}" class="btn btn-danger btn-md"> Grafik Jabatan</a>
+                    <a href="{{ route('export.excel') }}" class="btn btn-info btn-md"> Export Excel</a>
                 </div>
             </div>
         </div>
@@ -74,7 +80,9 @@
                 "lengthChange": true,
                 "autoWidth": false,
                 "pageLength": 10,
-                "order": [[0, "asc"]]
+                "order": [
+                    [0, "asc"]
+                ]
             });
         });
     </script>
