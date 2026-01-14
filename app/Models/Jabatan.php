@@ -45,4 +45,12 @@ class Jabatan extends Model
         'tunjangan_jabatan' => 'double',
         'uang_makan_perhari' => 'double',
     ];
+
+    /**
+     * Get the jabatan karyawan records associated with the jabatan.
+     */
+    public function jabatanKaryawans()
+    {
+        return $this->hasMany(JabatanKaryawan::class, 'jabatan_id');
+    }
 }
